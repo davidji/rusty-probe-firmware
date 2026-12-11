@@ -4,8 +4,10 @@ use rp2040_hal::{
         bank0::*, DynFunction, FunctionPio0, OutputDriveStrength, OutputSlewRate, Pin, PullDown,
     },
     pac::{PIO0, RESETS},
-    pio::{PIOBuilder, PIOExt, PinDir, PinState, ShiftDirection},
+    pio::{PIOBuilder, PIOExt, PinDir, PinState, ShiftDirection },
 };
+
+use pio::pio_file;
 
 pub fn setup_pio(
     resets: &mut RESETS,
@@ -27,7 +29,7 @@ pub fn setup_pio(
     swdio_dir.set_low().ok();
 
     //// PIO
-    let program = pio_proc::pio_file!("./src/swd.pio");
+    let program = pio_file!("./src/swd.pio");
 
     // Initialize and start PIO
 

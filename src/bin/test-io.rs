@@ -8,13 +8,12 @@ use rusty_probe as _;
 mod app {
     use core::mem::MaybeUninit;
     use dap_rs::usb_device::class_prelude::*;
-    use embedded_hal::digital::v2::OutputPin;
+    use embedded_hal::digital::OutputPin;
     use rusty_probe::leds::BoardLeds;
     use rusty_probe::setup::*;
     use rp2040_hal::gpio::PinState;
     use rp2040_hal::usb::UsbBus;
-
-    use rtic_monotonics::systick::*;
+    use rtic_monotonics::rp2040::prelude::*;
 
     #[shared]
     struct Shared {}
@@ -86,7 +85,7 @@ mod app {
 
         let mut translator_power = TranslatorPower::new(pins.gpio5.into_push_pull_output(), pwm);
 
-        translator_power.set_vtranslator(3300);
+        translator_power.set_translator_vcc(3300);
 
         ///////////////////////////////////
         // Target power
